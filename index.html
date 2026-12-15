@@ -203,9 +203,10 @@
                 </button>
 
                 <!-- 已登入狀態膠囊 -->
-                <div id="headerUserPill" class="hidden items-center gap-1.5 sm:gap-2 pl-2.5 sm:pl-3 pr-1.5 py-1 rounded-full bg-obsidian-900 border border-white/10">
-                    <div class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
-                    <span id="headerUserName" class="text-xs font-medium text-zinc-200 max-w-[68px] sm:max-w-[92px] truncate">會員</span>
+                <div id="headerUserPill" class="hidden items-center gap-1.5 sm:gap-2 pl-1.5 sm:pl-2 pr-1.5 py-1 rounded-full bg-obsidian-900 border border-white/10">
+                    <img id="headerUserAvatar" src="" alt="會員頭像" class="hidden w-5 h-5 rounded-full object-cover border border-champagne-400/40 shrink-0">
+                    <div id="headerCloudStatusDot" title="雲端同步狀態" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
+                    <span id="headerUserName" class="text-xs font-medium text-zinc-200 max-w-[72px] sm:max-w-[104px] truncate">會員</span>
                     <button type="button" id="headerLogoutBtn" title="登出帳號" class="p-1 rounded-full hover:bg-white/10 text-zinc-400 hover:text-zinc-200 transition-colors">
                         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                     </button>
@@ -685,150 +686,174 @@
     </footer>
 
     <!-- 彈窗一：會員登入與首次登入禮 -->
-    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="relative w-full max-w-md rounded-3xl bg-obsidian-900 border border-champagne-400/35 p-6 sm:p-7 shadow-2xl space-y-5 animate-fade-in">
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="relative w-full max-w-md rounded-3xl bg-obsidian-900 border border-champagne-400/35 p-6 sm:p-7 shadow-2xl space-y-5 my-auto animate-fade-in">
             <button type="button" id="closeLoginModalBtn" class="absolute top-4 right-4 p-2 rounded-full bg-obsidian-800 hover:bg-obsidian-700 text-zinc-400 hover:text-white transition-colors">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <div class="w-12 h-12 rounded-2xl metallic-pedestal border border-champagne-400/40 flex items-center justify-center text-champagne-300">
-                <i data-lucide="gift" class="w-6 h-6"></i>
+            <div class="flex items-center justify-between gap-3 pr-8">
+                <div class="w-12 h-12 rounded-2xl metallic-pedestal border border-champagne-400/40 flex items-center justify-center text-champagne-300 shrink-0">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <span id="authCloudModeBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-300">
+                    雲端資料庫同步
+                </span>
             </div>
 
             <div class="space-y-1.5">
-                <h3 class="text-xl font-bold text-white">登入 AUTOLENS 會員</h3>
+                <h3 class="text-xl font-bold text-white">登入 AUTOLENS 雲端會員</h3>
                 <p class="text-xs text-zinc-400 leading-relaxed">
-                    登入後系統將自動建立您的專屬錢包，首次登入免費獲得 <strong class="text-champagne-300 inline-flex items-center gap-1 align-text-bottom"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg> 15</strong>（可進行 5 次基礎車型辨識或解鎖進階套件報告）。
+                    登入後您的餘額與辨識車庫將自動儲存至雲端，換手機或電腦也能即時同步；首次註冊免費贈送 <strong class="text-champagne-300 inline-flex items-center gap-1 align-text-bottom"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg> 15</strong>。
                 </p>
             </div>
 
-            <form id="loginForm" class="space-y-3.5">
-                <div class="space-y-1">
-                    <label for="loginAccountInput" class="text-xs font-medium text-zinc-300">會員帳號、電子信箱或手機號碼</label>
-                    <input type="text" id="loginAccountInput" required placeholder="例如：王小明 或 0912345678" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-champagne-400 focus:outline-none text-xs sm:text-sm text-white placeholder-zinc-600">
-                </div>
-                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-1.5">
-                    <span>立即登入並領取</span>
-                    <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.8"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
-                    <span>15</span>
-                </button>
-            </form>
+            <!-- Google 一鍵登入按鈕 -->
+            <button type="button" id="googleLoginBtn" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-zinc-100 active:scale-[0.99] text-zinc-900 font-bold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2.5">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>使用 Google 帳號一鍵登入</span>
+            </button>
 
-            <div class="relative flex py-1 items-center">
+            <div class="relative flex py-0.5 items-center">
                 <div class="flex-grow border-t border-white/10"></div>
-                <span class="flex-shrink mx-3 text-[11px] text-zinc-500">或</span>
+                <span class="flex-shrink mx-3 text-[11px] text-zinc-500">或使用 Email 帳號登入 / 註冊</span>
                 <div class="flex-grow border-t border-white/10"></div>
             </div>
 
-            <button type="button" id="quickDemoLoginBtn" class="w-full py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 transition-colors">
-                <i data-lucide="zap" class="w-3.5 h-3.5 text-champagne-300"></i>
-                <span>一鍵快速體驗登入</span>
-            </button>
+            <!-- Email + 密碼登入/註冊表單 -->
+            <form id="loginForm" class="space-y-3">
+                <div class="space-y-1">
+                    <label for="loginEmailInput" class="text-xs font-medium text-zinc-300">電子信箱（Email）</label>
+                    <input type="email" id="loginEmailInput" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-champagne-400 focus:outline-none text-xs sm:text-sm text-white placeholder-zinc-600">
+                </div>
+                <div class="space-y-1">
+                    <label for="loginPasswordInput" class="text-xs font-medium text-zinc-300">密碼（至少 6 碼）</label>
+                    <input type="password" id="loginPasswordInput" required minlength="6" placeholder="請輸入密碼" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-champagne-400 focus:outline-none text-xs sm:text-sm text-white placeholder-zinc-600">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="submit" id="emailSignInBtn" data-auth-action="signin" class="py-2.5 px-4 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-md transition-all">
+                        Email 登入
+                    </button>
+                    <button type="button" id="emailRegisterBtn" class="py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-champagne-400/35 text-champagne-200 font-bold text-xs sm:text-sm transition-all">
+                        註冊新帳號
+                    </button>
+                </div>
+            </form>
+
+            <!-- 本機快速體驗備援 -->
+            <div class="pt-1 border-t border-white/[0.06]">
+                <button type="button" id="quickDemoLoginBtn" class="w-full py-2 px-4 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-white/10 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 flex items-center justify-center gap-1.5 transition-colors">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-champagne-300"></i>
+                    <span>暫不註冊，使用本機單次體驗模式</span>
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- 彈窗二：點數錢包與四階儲值中心 -->
+    <!-- 彈窗二：代幣錢包與儲值彈窗 -->
     <div id="walletModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="relative w-full max-w-xl rounded-3xl bg-obsidian-900 border border-champagne-400/35 p-5 sm:p-7 shadow-2xl space-y-5 my-auto animate-fade-in">
+        <div class="relative w-full max-w-lg rounded-3xl bg-obsidian-900 border border-champagne-400/35 p-6 sm:p-7 shadow-2xl space-y-5 my-auto animate-fade-in">
             <button type="button" id="closeWalletModalBtn" class="absolute top-4 right-4 p-2 rounded-full bg-obsidian-800 hover:bg-obsidian-700 text-zinc-400 hover:text-white transition-colors">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <div class="p-4 rounded-2xl bg-gradient-to-br from-champagne-500/15 via-obsidian-950 to-obsidian-950 border border-champagne-400/35 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-14 h-14 rounded-2xl bg-obsidian-900/90 border border-champagne-400/40 flex items-center justify-center shadow-inner shrink-0">
-                        <svg viewBox="0 0 24 24" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#F7EFE2" stroke-width="1.2"/>
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-obsidian-950 via-obsidian-950 to-champagne-950/30 border border-champagne-400/30">
+                <div class="space-y-0.5">
+                    <div class="text-xs text-zinc-400">目前可用餘額</div>
+                    <div class="flex items-center gap-2 text-2xl sm:text-3xl font-black text-white tabular-nums">
+                        <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/>
                             <circle cx="12" cy="12" r="7.2" fill="#18181B"/>
                             <path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/>
                         </svg>
+                        <span id="modalCoinBalance">0</span>
                     </div>
-                    <div>
-                        <div class="text-xs text-zinc-400">目前可用餘額</div>
-                        <div id="modalCoinBalance" class="text-2xl font-black text-champagne-200 tabular-nums">0</div>
-                        <div class="text-[11px] text-zinc-400 flex flex-wrap items-center gap-1 mt-0.5">
-                            <span>辨識車型</span>
-                            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0 inline-block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
-                            <span>3 / 次 · 解鎖等級比對與套件輪圈</span>
-                            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0 inline-block" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
-                            <span>2 / 次</span>
-                        </div>
-                    </div>
+                </div>
+                <div class="text-right text-[11px] text-zinc-400 space-y-0.5">
+                    <div class="flex items-center justify-end gap-1">基礎車型與行情：<span class="text-champagne-300 font-bold inline-flex items-center gap-0.5"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg> 3 / 次</span></div>
+                    <div class="flex items-center justify-end gap-1">解鎖等級與套件：<span class="text-champagne-300 font-bold inline-flex items-center gap-0.5"><svg viewBox="0 0 24 24" class="w-3 h-3" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg> 2 / 次</span></div>
                 </div>
             </div>
 
+            <!-- 儲值方案選擇 -->
             <div class="space-y-2.5">
-                <div class="text-xs font-bold text-zinc-300">選擇儲值方案</div>
-                <div id="topupPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="text-xs font-bold text-zinc-200">選擇儲值方案（新台幣）</div>
+                <div class="grid grid-cols-2 gap-2.5">
                     <button type="button" data-pkg-id="starter" class="topup-pkg-card text-left p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 hover:border-champagne-400/40 transition-all space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-zinc-300">初體驗包</span>
-                            <span class="text-[11px] text-zinc-500">入門首選</span>
+                            <span class="text-xs font-black text-champagne-300">NT$ 30</span>
                         </div>
-                        <div class="text-lg font-black text-white flex items-center gap-1.5">
-                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
+                        <div class="text-base font-black text-white flex items-center gap-1.5">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
                             <span>15</span>
                         </div>
-                        <div class="text-xs font-bold text-champagne-300">新台幣 30 元</div>
+                        <div class="text-[10px] text-zinc-500">可完整辨識 3 輛車</div>
                     </button>
 
                     <button type="button" data-pkg-id="popular" class="topup-pkg-card text-left p-3.5 rounded-2xl bg-champagne-500/10 border-2 border-champagne-400 transition-all space-y-1 relative">
-                        <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-champagne-400 text-obsidian-950 text-[10px] font-black">最受歡迎</span>
+                        <span class="absolute -top-2 right-2.5 px-2 py-0.5 rounded-full bg-champagne-400 text-obsidian-950 text-[9px] font-black">最多人選</span>
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-champagne-200">超值暢享包</span>
-                            <span class="text-[11px] text-champagne-300/80">單次更划算</span>
+                            <span class="text-xs font-black text-champagne-300">NT$ 90</span>
                         </div>
-                        <div class="text-lg font-black text-white flex items-center gap-1.5">
-                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
+                        <div class="text-base font-black text-white flex items-center gap-1.5">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
                             <span>50</span>
                         </div>
-                        <div class="text-xs font-bold text-champagne-300">新台幣 90 元</div>
+                        <div class="text-[10px] text-champagne-300/80">平均單次僅 NT$ 5.4</div>
                     </button>
 
                     <button type="button" data-pkg-id="dealer" class="topup-pkg-card text-left p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 hover:border-champagne-400/40 transition-all space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-zinc-300">車商專業包</span>
-                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">加贈 15</span>
+                            <span class="text-xs font-black text-champagne-300">NT$ 190</span>
                         </div>
-                        <div class="text-lg font-black text-white flex items-center gap-1.5">
-                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
-                            <span>135 <span class="text-xs font-normal text-zinc-400">(120+15)</span></span>
+                        <div class="text-base font-black text-white flex items-center gap-1.5">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
+                            <span>135</span>
                         </div>
-                        <div class="text-xs font-bold text-champagne-300">新台幣 190 元</div>
+                        <div class="text-[10px] text-zinc-500">適合賞車看車與中古車行</div>
                     </button>
 
                     <button type="button" data-pkg-id="vip" class="topup-pkg-card text-left p-3.5 rounded-2xl bg-obsidian-950 border border-white/10 hover:border-champagne-400/40 transition-all space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-zinc-300">尊榮旗艦包</span>
-                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">加贈 50</span>
+                            <span class="text-xs font-black text-champagne-300">NT$ 450</span>
                         </div>
-                        <div class="text-lg font-black text-white flex items-center gap-1.5">
-                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#E5C158" stroke="#18181B" stroke-width="1.6"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
-                            <span>350 <span class="text-xs font-normal text-zinc-400">(300+50)</span></span>
+                        <div class="text-base font-black text-white flex items-center gap-1.5">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none"><circle cx="12" cy="12" r="10.2" fill="#E5C158"/><circle cx="12" cy="12" r="7.2" fill="#18181B"/><path d="M12 7.2L15.4 12L12 16.8L8.6 12L12 7.2Z" fill="#F7EFE2"/></svg>
+                            <span>350</span>
                         </div>
-                        <div class="text-xs font-bold text-champagne-300">新台幣 450 元</div>
+                        <div class="text-[10px] text-zinc-500">最高回饋 77 折優惠</div>
                     </button>
                 </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-white/[0.08] space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-[11px] font-medium text-zinc-400">付款方式：</span>
-                    <div id="paymentMethodsGroup" class="flex flex-wrap gap-1.5">
-                        <button type="button" data-pay="行動支付" class="pay-method-btn px-2.5 py-1 rounded-lg bg-champagne-500/20 border border-champagne-400/50 text-[11px] font-semibold text-champagne-200">行動支付</button>
-                        <button type="button" data-pay="信用卡" class="pay-method-btn px-2.5 py-1 rounded-lg bg-obsidian-900 border border-white/10 text-[11px] text-zinc-300 hover:border-white/25">信用卡</button>
-                        <button type="button" data-pay="LINE 付款" class="pay-method-btn px-2.5 py-1 rounded-lg bg-obsidian-900 border border-white/10 text-[11px] text-zinc-300 hover:border-white/25">LINE 付款</button>
-                    </div>
+            <!-- 付款方式 -->
+            <div class="space-y-2">
+                <div class="text-xs font-bold text-zinc-300">選擇付款方式</div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-pay="行動支付" class="pay-method-btn px-2.5 py-1 rounded-lg bg-champagne-500/20 border border-champagne-400/50 text-[11px] font-semibold text-champagne-200">行動支付</button>
+                    <button type="button" data-pay="信用卡 / Apple Pay" class="pay-method-btn px-2.5 py-1 rounded-lg bg-obsidian-900 border border-white/10 text-[11px] text-zinc-300 hover:border-white/25">信用卡 / Apple Pay</button>
+                    <button type="button" data-pay="超商代碼繳費" class="pay-method-btn px-2.5 py-1 rounded-lg bg-obsidian-900 border border-white/10 text-[11px] text-zinc-300 hover:border-white/25">超商代碼繳費</button>
                 </div>
-                <button type="button" id="confirmTopupBtn" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-champagne-300 via-champagne-400 to-champagne-500 hover:brightness-105 active:scale-[0.99] text-obsidian-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="credit-card" class="w-4 h-4"></i>
-                    <span id="confirmTopupBtnText" class="inline-flex items-center gap-1.5">使用 行動支付 儲值 50（新台幣 90 元）</span>
-                </button>
             </div>
 
-            <div class="space-y-2">
-                <div class="text-[11px] font-semibold text-zinc-400">最近使用與儲值紀錄</div>
-                <div id="coinTransactionsList" class="max-h-28 overflow-y-auto space-y-1.5 text-xs"></div>
+            <button type="button" id="confirmTopupBtn" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-champagne-300 to-champagne-500 hover:brightness-105 text-obsidian-950 font-black text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                <span id="confirmTopupBtnText">使用 行動支付 儲值 50（新台幣 90 元）</span>
+            </button>
+
+            <!-- 近期使用與儲值明細 -->
+            <div class="space-y-2 pt-2 border-t border-white/[0.07]">
+                <div class="text-xs font-bold text-zinc-400">近期點數異動明細</div>
+                <div id="coinTransactionsList" class="max-h-32 overflow-y-auto space-y-1.5 text-xs"></div>
             </div>
         </div>
     </div>
@@ -884,11 +909,32 @@
     <!-- ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            signInWithCustomToken
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 請將您在 Firebase Console 取得的 firebaseConfig 貼在下方
+        // （若留空，系統會自動嘗試讀取環境內建設定或切換為本機體驗模式）
+        // ==========================================
+        const USER_FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
 
         const GEMINI_API_KEY = "";
-        const GEMINI_MODEL = "gemini-3-flash-preview";
         const GEMINI_FALLBACK_MODELS = [
             "gemini-3-flash-preview",
             "gemini-2.5-flash",
@@ -923,13 +969,15 @@
             history: [],
             db: null,
             auth: null,
+            isCloudReady: false,
+            unsubscribeWallet: null,
             appId: 'autolens-default'
         };
 
         let scanProgressTimer = null;
 
         // ==========================================
-        // 基礎工具、環境偵測與版面模式切換函式
+        // 基礎工具與介面輔助函式
         // ==========================================
         function safeCreateIcons() {
             try {
@@ -1073,6 +1121,332 @@
                 const autoMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
                 setDeviceLayoutMode(autoMode, false);
             }
+        }
+
+        // ==========================================
+        // 會員登入與雲端資料庫同步（Firebase Auth + Firestore）
+        // ==========================================
+        function resolveFirebaseConfig() {
+            if (USER_FIREBASE_CONFIG && USER_FIREBASE_CONFIG.apiKey && USER_FIREBASE_CONFIG.projectId) {
+                return USER_FIREBASE_CONFIG;
+            }
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const parsed = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                    if (parsed && parsed.apiKey) return parsed;
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function updateCloudStatusBadge() {
+            const badge = document.getElementById('authCloudModeBadge');
+            const dot = document.getElementById('headerCloudStatusDot');
+            if (state.isCloudReady) {
+                if (badge) {
+                    badge.textContent = '雲端資料庫已連線 · 跨裝置同步';
+                    badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-300';
+                }
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            } else {
+                if (badge) {
+                    badge.textContent = '本機體驗模式（尚未填入 Firebase 設定）';
+                    badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[11px] font-semibold text-amber-300';
+                }
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+            }
+        }
+
+        async function createCompactHistoryThumbnail(dataUrl) {
+            if (!dataUrl) return '';
+            try {
+                const img = await loadImageElement(dataUrl);
+                const maxW = 280;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (w > maxW) {
+                    const ratio = maxW / w;
+                    w = Math.round(w * ratio);
+                    h = Math.round(h * ratio);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                return canvas.toDataURL('image/jpeg', 0.72);
+            } catch (_) {
+                return '';
+            }
+        }
+
+        async function initFirebaseIfAvailable() {
+            const firebaseConfig = resolveFirebaseConfig();
+            if (!firebaseConfig) {
+                state.isCloudReady = false;
+                updateCloudStatusBadge();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                state.auth = getAuth(app);
+                state.db = getFirestore(app);
+                state.isCloudReady = true;
+                if (typeof __app_id !== 'undefined' && __app_id) {
+                    state.appId = __app_id;
+                }
+                updateCloudStatusBadge();
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(state.auth, __initial_auth_token);
+                }
+
+                onAuthStateChanged(state.auth, async (firebaseUser) => {
+                    if (state.unsubscribeWallet) {
+                        state.unsubscribeWallet();
+                        state.unsubscribeWallet = null;
+                    }
+
+                    if (firebaseUser && !firebaseUser.isAnonymous) {
+                        const fallbackName = firebaseUser.email ? firebaseUser.email.split('@')[0] : '雲端車主';
+                        state.user = {
+                            id: firebaseUser.uid,
+                            name: firebaseUser.displayName || fallbackName,
+                            email: firebaseUser.email || '',
+                            photoURL: firebaseUser.photoURL || '',
+                            isCloud: true
+                        };
+                        await loadCloudWalletAndHistory(firebaseUser.uid);
+                    } else if (!state.user || state.user.isCloud) {
+                        state.user = null;
+                        state.coins = 0;
+                        state.transactions = [];
+                        state.history = [];
+                        renderHistoryGrid();
+                        updateAuthAndWalletUI();
+                    }
+                });
+            } catch (err) {
+                console.warn('Firebase init failed, using local fallback:', err);
+                state.db = null;
+                state.auth = null;
+                state.isCloudReady = false;
+                updateCloudStatusBadge();
+            }
+        }
+
+        async function loadCloudWalletAndHistory(uid) {
+            if (!state.db || !state.auth?.currentUser || !uid) return;
+
+            const walletRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'wallet', 'main');
+            try {
+                const snap = await getDoc(walletRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    state.coins = typeof data.coins === 'number' ? data.coins : 15;
+                    state.transactions = Array.isArray(data.transactions) ? data.transactions : [];
+                } else {
+                    state.coins = 15;
+                    state.transactions = [];
+                    addTransactionRecord('首次雲端註冊贈禮', '+15');
+                    await setDoc(walletRef, {
+                        displayName: state.user?.name || '雲端車主',
+                        email: state.user?.email || '',
+                        coins: state.coins,
+                        transactions: state.transactions,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    });
+                }
+            } catch (err) {
+                console.error('載入雲端錢包失敗:', err);
+                showToast('雲端錢包讀取異常，請確認 Firestore 安全規則設定', 'warning');
+            }
+
+            updateAuthAndWalletUI();
+
+            state.unsubscribeWallet = onSnapshot(
+                walletRef,
+                (docSnap) => {
+                    if (docSnap.exists()) {
+                        const d = docSnap.data();
+                        if (typeof d.coins === 'number') state.coins = d.coins;
+                        if (Array.isArray(d.transactions)) state.transactions = d.transactions;
+                        updateAuthAndWalletUI();
+                    }
+                },
+                (err) => {
+                    console.warn('雲端錢包即時同步中斷:', err);
+                }
+            );
+
+            try {
+                const histCol = collection(state.db, 'artifacts', state.appId, 'users', uid, 'history');
+                const histSnap = await getDocs(histCol);
+                const loadedHistory = [];
+                histSnap.forEach((docItem) => {
+                    const data = docItem.data();
+                    if (data && data.model_name) {
+                        loadedHistory.push({ ...data, id: docItem.id });
+                    }
+                });
+                loadedHistory.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.history = loadedHistory.slice(0, 12);
+                renderHistoryGrid();
+            } catch (err) {
+                console.warn('載入雲端辨識紀錄略過:', err);
+            }
+        }
+
+        async function saveHistoryItemToCloud(report) {
+            if (!state.db || !state.auth?.currentUser || !state.user?.isCloud || !report?.is_vehicle) return;
+            try {
+                const uid = state.auth.currentUser.uid;
+                const compactThumb = await createCompactHistoryThumbnail(report.thumbnailDataUrl);
+                const docRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'history', report.id);
+                await setDoc(docRef, {
+                    ...report,
+                    thumbnailDataUrl: compactThumb,
+                    createdAt: report.createdAt || Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.warn('儲存雲端辨識紀錄失敗:', err);
+            }
+        }
+
+        function addTransactionRecord(title, amountStr) {
+            state.transactions.unshift({
+                title,
+                amount: amountStr,
+                time: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
+            });
+            if (state.transactions.length > 25) state.transactions.length = 25;
+        }
+
+        function updateTopupButtonLabel() {
+            const pkg = TOPUP_PACKAGES[state.selectedPackageId] || TOPUP_PACKAGES.popular;
+            const btnText = document.getElementById('confirmTopupBtnText');
+            if (btnText) {
+                btnText.textContent = `使用 ${state.selectedPaymentMethod} 儲值 ${pkg.coins}（新台幣 ${pkg.price} 元）`;
+            }
+        }
+
+        function updateAuthAndWalletUI() {
+            const headerCoins = document.getElementById('headerCoinBalance');
+            const modalCoins = document.getElementById('modalCoinBalance');
+            const loginBtn = document.getElementById('headerLoginBtn');
+            const userPill = document.getElementById('headerUserPill');
+            const userNameEl = document.getElementById('headerUserName');
+            const userAvatarEl = document.getElementById('headerUserAvatar');
+
+            if (headerCoins) headerCoins.textContent = String(state.coins);
+            if (modalCoins) modalCoins.textContent = String(state.coins);
+
+            if (state.user) {
+                loginBtn?.classList.add('hidden');
+                userPill?.classList.remove('hidden');
+                userPill?.classList.add('flex');
+                if (userNameEl) userNameEl.textContent = state.user.name;
+                if (userAvatarEl) {
+                    if (state.user.photoURL) {
+                        userAvatarEl.src = state.user.photoURL;
+                        userAvatarEl.classList.remove('hidden');
+                    } else {
+                        userAvatarEl.classList.add('hidden');
+                    }
+                }
+            } else {
+                loginBtn?.classList.remove('hidden');
+                userPill?.classList.add('hidden');
+                userPill?.classList.remove('flex');
+                userAvatarEl?.classList.add('hidden');
+            }
+
+            updateTopupButtonLabel();
+
+            const txList = document.getElementById('coinTransactionsList');
+            if (txList) {
+                if (!state.transactions.length) {
+                    txList.innerHTML = `<div class="text-zinc-500 py-2 text-center">尚無使用或儲值紀錄</div>`;
+                } else {
+                    txList.innerHTML = state.transactions.map(tx => {
+                        const isPositive = String(tx.amount).startsWith('+');
+                        return `
+                            <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-obsidian-950/90 border border-white/[0.05]">
+                                <div class="truncate pr-2 text-zinc-300">
+                                    <span>${escapeHtml(tx.title)}</span>
+                                    <span class="text-[10px] text-zinc-500 ml-1.5">${escapeHtml(tx.time || '')}</span>
+                                </div>
+                                <span class="font-bold tabular-nums shrink-0 ${isPositive ? 'text-emerald-400' : 'text-champagne-300'}">${escapeHtml(tx.amount)}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        async function persistWalletState() {
+            if (!state.user) return;
+            updateAuthAndWalletUI();
+
+            if (state.user.isCloud && state.db && state.auth?.currentUser) {
+                try {
+                    const uid = state.auth.currentUser.uid;
+                    const ref = doc(state.db, 'artifacts', state.appId, 'users', uid, 'wallet', 'main');
+                    await setDoc(ref, {
+                        displayName: state.user.name,
+                        email: state.user.email || '',
+                        coins: state.coins,
+                        transactions: state.transactions,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {
+                    console.error('雲端錢包寫入失敗:', err);
+                    showToast('雲端同步失敗，請檢查網路連線', 'warning');
+                }
+                return;
+            }
+
+            try {
+                localStorage.setItem('autolens_local_demo_wallet', JSON.stringify({
+                    name: state.user.name,
+                    coins: state.coins,
+                    transactions: state.transactions
+                }));
+            } catch (_) {}
+        }
+
+        function activateLocalDemoUser() {
+            let loaded = null;
+            try {
+                const raw = localStorage.getItem('autolens_local_demo_wallet');
+                if (raw) loaded = JSON.parse(raw);
+            } catch (_) {}
+
+            state.user = { id: 'local_demo', name: '體驗車主（本機）', isCloud: false };
+            if (loaded && typeof loaded.coins === 'number') {
+                state.coins = loaded.coins;
+                state.transactions = Array.isArray(loaded.transactions) ? loaded.transactions : [];
+            } else {
+                state.coins = 15;
+                state.transactions = [];
+                addTransactionRecord('本機體驗贈禮', '+15');
+            }
+            updateAuthAndWalletUI();
+        }
+
+        function formatFirebaseAuthError(err) {
+            const code = err?.code || '';
+            if (code === 'auth/popup-closed-by-user') return '您已關閉 Google 登入視窗';
+            if (code === 'auth/popup-blocked') return '瀏覽器封鎖了彈出視窗，請允許彈出視窗或改用 Email 登入';
+            if (code === 'auth/unauthorized-domain') return '此網域尚未加入 Firebase 授權網域，請至 Firebase Console → Authentication → Settings 新增此網址';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Email 或密碼不正確，請重新確認（新用戶請按「註冊新帳號」）';
+            if (code === 'auth/email-already-in-use') return '此 Email 已經註冊過，請直接點擊「Email 登入」';
+            if (code === 'auth/weak-password') return '密碼強度不足，請設定至少 6 個字元的密碼';
+            if (code === 'auth/invalid-email') return 'Email 格式不正確，請重新輸入';
+            return err?.message || '登入驗證失敗，請稍後再試';
         }
 
         // ==========================================
@@ -1251,7 +1625,6 @@
                 </svg>`;
             }
 
-            // 通用精緻立體金屬品牌廠徽（適用於其餘品牌）
             const label = escapeHtml((brandEn || brandZh || 'AUTO').toUpperCase().slice(0, 7));
             return `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
                 <defs>
@@ -1332,7 +1705,6 @@
                 previewEl.src = processedDataUrl;
             }
 
-            // 建立下半部（前保桿氣壩 + 輪圈煞車細節）高解析對比拼圖供模型輔助判讀
             try {
                 const cropCanvas = document.createElement('canvas');
                 const cw = Math.min(720, w);
@@ -1485,171 +1857,6 @@
             setTimeout(() => {
                 overlay?.classList.add('hidden');
             }, success ? 180 : 0);
-        }
-
-        // ==========================================
-        // 會員登入與點數錢包同步（Firebase + LocalStorage 雙軌）
-        // ==========================================
-        async function initFirebaseIfAvailable() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
-                if (!firebaseConfig || !firebaseConfig.apiKey) return;
-
-                const app = initializeApp(firebaseConfig);
-                state.auth = getAuth(app);
-                state.db = getFirestore(app);
-                if (typeof __app_id !== 'undefined' && __app_id) {
-                    state.appId = __app_id;
-                }
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(state.auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(state.auth);
-                }
-            } catch (err) {
-                console.warn('Firebase fallback to local storage:', err);
-                state.db = null;
-            }
-        }
-
-        function addTransactionRecord(title, amountStr) {
-            state.transactions.unshift({
-                title,
-                amount: amountStr,
-                time: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
-            });
-            if (state.transactions.length > 20) state.transactions.length = 20;
-        }
-
-        function updateTopupButtonLabel() {
-            const pkg = TOPUP_PACKAGES[state.selectedPackageId] || TOPUP_PACKAGES.popular;
-            const btnText = document.getElementById('confirmTopupBtnText');
-            if (btnText) {
-                btnText.textContent = `使用 ${state.selectedPaymentMethod} 儲值 ${pkg.coins}（新台幣 ${pkg.price} 元）`;
-            }
-        }
-
-        function updateAuthAndWalletUI() {
-            const headerCoins = document.getElementById('headerCoinBalance');
-            const modalCoins = document.getElementById('modalCoinBalance');
-            const loginBtn = document.getElementById('headerLoginBtn');
-            const userPill = document.getElementById('headerUserPill');
-            const userNameEl = document.getElementById('headerUserName');
-
-            if (headerCoins) headerCoins.textContent = String(state.coins);
-            if (modalCoins) modalCoins.textContent = String(state.coins);
-
-            if (state.user) {
-                loginBtn?.classList.add('hidden');
-                userPill?.classList.remove('hidden');
-                userPill?.classList.add('flex');
-                if (userNameEl) userNameEl.textContent = state.user.name;
-            } else {
-                loginBtn?.classList.remove('hidden');
-                userPill?.classList.add('hidden');
-                userPill?.classList.remove('flex');
-            }
-
-            updateTopupButtonLabel();
-
-            const txList = document.getElementById('coinTransactionsList');
-            if (txList) {
-                if (!state.transactions.length) {
-                    txList.innerHTML = `<div class="text-zinc-500 py-2 text-center">尚無使用或儲值紀錄</div>`;
-                } else {
-                    txList.innerHTML = state.transactions.map(tx => {
-                        const isPositive = String(tx.amount).startsWith('+');
-                        return `
-                            <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-obsidian-950/90 border border-white/[0.05]">
-                                <div class="truncate pr-2 text-zinc-300">
-                                    <span>${escapeHtml(tx.title)}</span>
-                                    <span class="text-[10px] text-zinc-500 ml-1.5">${escapeHtml(tx.time || '')}</span>
-                                </div>
-                                <span class="font-bold tabular-nums shrink-0 ${isPositive ? 'text-emerald-400' : 'text-champagne-300'}">${escapeHtml(tx.amount)}</span>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-        }
-
-        async function persistWalletState() {
-            if (!state.user) return;
-            updateAuthAndWalletUI();
-
-            const payload = {
-                name: state.user.name,
-                coins: state.coins,
-                transactions: state.transactions,
-                updatedAt: Date.now()
-            };
-
-            try {
-                localStorage.setItem('autolens_active_user', JSON.stringify(state.user));
-                localStorage.setItem(`autolens_wallet_${state.user.id}`, JSON.stringify(payload));
-            } catch (_) {}
-
-            if (state.db && state.auth?.currentUser) {
-                try {
-                    const uid = state.auth.currentUser.uid;
-                    const ref = doc(state.db, 'artifacts', state.appId, 'users', uid, 'wallet', state.user.id);
-                    await setDoc(ref, payload, { merge: true });
-                } catch (err) {
-                    console.warn('Firestore wallet sync skipped:', err);
-                }
-            }
-        }
-
-        async function loadOrCreateUserWallet(rawAccount) {
-            const cleanName = formatCleanText(rawAccount) || '體驗車主';
-            const userId = 'u_' + encodeURIComponent(cleanName.toLowerCase());
-            state.user = { id: userId, name: cleanName };
-
-            let loaded = null;
-            if (state.db && state.auth?.currentUser) {
-                try {
-                    const uid = state.auth.currentUser.uid;
-                    const ref = doc(state.db, 'artifacts', state.appId, 'users', uid, 'wallet', userId);
-                    const snap = await getDoc(ref);
-                    if (snap.exists()) loaded = snap.data();
-                } catch (_) {}
-            }
-
-            if (!loaded) {
-                try {
-                    const rawLocal = localStorage.getItem(`autolens_wallet_${userId}`);
-                    if (rawLocal) loaded = JSON.parse(rawLocal);
-                } catch (_) {}
-            }
-
-            if (loaded && typeof loaded.coins === 'number') {
-                state.coins = loaded.coins;
-                state.transactions = Array.isArray(loaded.transactions) ? loaded.transactions : [];
-            } else {
-                state.coins = 15;
-                state.transactions = [];
-                addTransactionRecord('首次登入會員贈禮', '+15');
-            }
-
-            await persistWalletState();
-        }
-
-        async function restoreSessionIfAny() {
-            try {
-                const rawUser = localStorage.getItem('autolens_active_user');
-                if (rawUser) {
-                    const parsed = JSON.parse(rawUser);
-                    if (parsed && parsed.name) {
-                        await loadOrCreateUserWallet(parsed.name);
-                        return;
-                    }
-                }
-            } catch (_) {}
-            updateAuthAndWalletUI();
         }
 
         // ==========================================
@@ -1940,7 +2147,6 @@
                 return;
             }
 
-            // 按下辨識後立即平滑捲動回最上方，方便觀看掃描光束與預估剩餘時間
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             state.isAnalyzing = true;
@@ -1979,6 +2185,7 @@
 
                 const fullReport = {
                     id: generateSafeId(),
+                    createdAt: Date.now(),
                     timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
                     is_vehicle: true,
                     isUnlocked: false,
@@ -2020,8 +2227,9 @@
 
                 state.currentReport = fullReport;
                 state.history.unshift(fullReport);
-                if (state.history.length > 9) state.history.length = 9;
+                if (state.history.length > 12) state.history.length = 12;
 
+                await saveHistoryItemToCloud(fullReport);
                 renderHistoryGrid();
                 renderReportView(fullReport);
                 switchView('result');
@@ -2070,7 +2278,6 @@
             if (barEl) barEl.style.width = `${report.confidence_score}%`;
             document.getElementById('resConfidenceNote').textContent = report.confidence_note;
 
-            // 候選車型按鈕
             const candBox = document.getElementById('candidatesContainer');
             if (candBox) {
                 const cands = report.candidates && report.candidates.length
@@ -2090,7 +2297,6 @@
                 });
             }
 
-            // 車款基本介紹
             document.getElementById('resCarIntroduction').textContent = report.car_introduction;
             const highlightsBox = document.getElementById('resCarHighlights');
             if (highlightsBox) {
@@ -2099,7 +2305,6 @@
                 `).join('');
             }
 
-            // 價格資訊
             document.getElementById('resOriginBadge').textContent = `台灣 vs ${report.origin_country} 行情對照`;
             document.getElementById('resTwNewPrice').textContent = report.tw_new_price;
             document.getElementById('resTwUsedPrice').textContent = report.tw_used_price;
@@ -2109,7 +2314,6 @@
             document.getElementById('resGlobalMsrp').textContent = report.global_msrp;
             document.getElementById('resPricingNote').textContent = report.pricing_note;
 
-            // 外觀識別特徵
             const cuesList = document.getElementById('resVisualCuesList');
             if (cuesList) {
                 cuesList.innerHTML = (report.visual_cues || []).map(cue => `
@@ -2120,7 +2324,6 @@
                 `).join('');
             }
 
-            // 進階解鎖狀態控制
             const gateEl = document.getElementById('advancedUnlockGate');
             const unlockedEl = document.getElementById('advancedUnlockedContent');
             if (report.isUnlocked) {
@@ -2131,7 +2334,6 @@
                 unlockedEl?.classList.add('hidden');
             }
 
-            // 同車系等級比對表
             const trimsBody = document.getElementById('modelTrimsTableBody');
             if (trimsBody) {
                 const trims = report.model_trims && report.model_trims.length
@@ -2158,7 +2360,6 @@
                 `).join('');
             }
 
-            // 外觀套件與輪圈煞車
             document.getElementById('resKitClarityBadge').textContent = `細節清晰度：${report.kit_clarity}`;
             document.getElementById('resModStatusBadge').textContent = report.modification_status;
             document.getElementById('resExteriorPackage').textContent = report.exterior_package;
@@ -2168,12 +2369,10 @@
             document.getElementById('resWheelSpec').textContent = report.wheel_spec;
             document.getElementById('resBrakeCaliper').textContent = report.brake_caliper;
 
-            // 動力與推理依據
             document.getElementById('resPowertrain').textContent = report.powertrain_summary;
             document.getElementById('resReasoning').textContent = report.reasoning_summary;
             document.getElementById('resEliminatedModels').textContent = report.eliminated_models;
 
-            // 同級競品推薦
             const compGrid = document.getElementById('competitorsGrid');
             if (compGrid) {
                 const comps = report.competitors && report.competitors.length
@@ -2214,6 +2413,7 @@
             state.currentReport.isUnlocked = true;
             addTransactionRecord(`解鎖進階規格與套件（${state.currentReport.brand_chinese} ${state.currentReport.model_name}）`, '-2');
             await persistWalletState();
+            await saveHistoryItemToCloud(state.currentReport);
             renderReportView(state.currentReport);
             showToast('已解鎖同車系等級比對、外觀套件與輪圈規格鑑定！', 'success');
         }
@@ -2333,7 +2533,7 @@
             safeCreateIcons();
 
             await initFirebaseIfAvailable();
-            await restoreSessionIfAny();
+            updateAuthAndWalletUI();
 
             document.getElementById('modeDesktopBtn')?.addEventListener('click', () => {
                 setDeviceLayoutMode('desktop', true);
@@ -2382,28 +2582,85 @@
             document.getElementById('closeLoginModalBtn')?.addEventListener('click', () => {
                 document.getElementById('loginModal')?.classList.add('hidden');
             });
-            document.getElementById('headerLogoutBtn')?.addEventListener('click', () => {
+            document.getElementById('headerLogoutBtn')?.addEventListener('click', async () => {
+                if (state.unsubscribeWallet) {
+                    state.unsubscribeWallet();
+                    state.unsubscribeWallet = null;
+                }
+                if (state.auth && state.user?.isCloud) {
+                    try {
+                        await signOut(state.auth);
+                    } catch (_) {}
+                }
                 state.user = null;
                 state.coins = 0;
                 state.transactions = [];
-                try {
-                    localStorage.removeItem('autolens_active_user');
-                } catch (_) {}
+                state.history = [];
+                renderHistoryGrid();
                 updateAuthAndWalletUI();
-                showToast('已登出會員帳號', 'info');
+                showToast('已安全登出會員帳號', 'info');
             });
 
+            // Google 一鍵登入
+            document.getElementById('googleLoginBtn')?.addEventListener('click', async () => {
+                if (!state.isCloudReady || !state.auth) {
+                    showToast('尚未設定 Firebase 雲端專案，請先依照教學填入 firebaseConfig，或先點下方「本機單次體驗模式」', 'warning');
+                    return;
+                }
+                try {
+                    const provider = new GoogleAuthProvider();
+                    await signInWithPopup(state.auth, provider);
+                    document.getElementById('loginModal')?.classList.add('hidden');
+                    showToast('Google 帳號登入成功！雲端錢包與車庫已同步', 'success');
+                } catch (err) {
+                    showToast(formatFirebaseAuthError(err), 'error');
+                }
+            });
+
+            // Email 登入
             document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const val = document.getElementById('loginAccountInput')?.value || '';
-                await loadOrCreateUserWallet(val);
-                document.getElementById('loginModal')?.classList.add('hidden');
-                showToast(`歡迎回來，${state.user.name}！目前餘額 ${state.coins} 點`, 'success');
+                if (!state.isCloudReady || !state.auth) {
+                    showToast('尚未設定 Firebase 雲端專案，請先填入 firebaseConfig 或使用本機體驗模式', 'warning');
+                    return;
+                }
+                const email = (document.getElementById('loginEmailInput')?.value || '').trim();
+                const password = document.getElementById('loginPasswordInput')?.value || '';
+                try {
+                    await signInWithEmailAndPassword(state.auth, email, password);
+                    document.getElementById('loginModal')?.classList.add('hidden');
+                    showToast('Email 登入成功！雲端資料已同步', 'success');
+                } catch (err) {
+                    showToast(formatFirebaseAuthError(err), 'error');
+                }
             });
-            document.getElementById('quickDemoLoginBtn')?.addEventListener('click', async () => {
-                await loadOrCreateUserWallet('體驗車主');
+
+            // Email 註冊新帳號
+            document.getElementById('emailRegisterBtn')?.addEventListener('click', async () => {
+                if (!state.isCloudReady || !state.auth) {
+                    showToast('尚未設定 Firebase 雲端專案，請先填入 firebaseConfig 或使用本機體驗模式', 'warning');
+                    return;
+                }
+                const email = (document.getElementById('loginEmailInput')?.value || '').trim();
+                const password = document.getElementById('loginPasswordInput')?.value || '';
+                if (!email || password.length < 6) {
+                    showToast('請輸入有效的 Email 與至少 6 碼密碼再按註冊', 'warning');
+                    return;
+                }
+                try {
+                    await createUserWithEmailAndPassword(state.auth, email, password);
+                    document.getElementById('loginModal')?.classList.add('hidden');
+                    showToast('註冊成功！已自動建立雲端錢包並贈送 15 點', 'success');
+                } catch (err) {
+                    showToast(formatFirebaseAuthError(err), 'error');
+                }
+            });
+
+            // 本機單次體驗備援
+            document.getElementById('quickDemoLoginBtn')?.addEventListener('click', () => {
+                activateLocalDemoUser();
                 document.getElementById('loginModal')?.classList.add('hidden');
-                showToast(`已一鍵登入體驗帳號，目前餘額 ${state.coins} 點！`, 'success');
+                showToast(`已進入本機單次體驗模式（餘額 ${state.coins} 點）`, 'info');
             });
 
             document.getElementById('openWalletBtn')?.addEventListener('click', () => {
